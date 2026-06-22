@@ -1,19 +1,41 @@
 <!-- Plugin Configuration File. Read more: https://plugins.jetbrains.com/docs/intellij/plugin-configuration-file.html -->
 <idea-plugin>
-    <id>org.jetbrains.plugins.template</id>
-    <name>IntelliJ Platform Plugin Template</name>
-    <vendor>JetBrains</vendor>
+    <id>io.toml.env-var-suppressor</id>
+    <name>TOML EnvVar</name>
+    <version>1.0.0</version>
     <description><![CDATA[
-        <p><b>IntelliJ Platform Plugin Template</b> is a repository that provides a pure template to make it easier to create a new plugin project.</p>
-        <p>The main goal of this template is to speed up the setup phase of plugin development for both new and experienced developers by preconfiguring the project scaffold and CI, linking to the proper documentation pages, and keeping everything organized.</p>
+        <p><b>TOML Environment Variable Inspection Suppressor</b> is a lightweight utility designed for
+        developers using extended TOML configurations that support environment variable interpolation
+        (such as the <code>https://docs.rs/env_toml/latest/env_toml/</code> crate or similar tooling).</p>
+
+        <p>By default, the standard JetBrains TOML plugin flags environment variable placeholder
+        syntax—like <code>${MY_VAR}</code>—as a syntax error because it falls outside the TOML
+        specification. This plugin automatically suppresses those specific false-positive inspection
+        warnings so you can work with env-var-interpolated TOML files without noisy red squiggles.</p>
+
+        <b>Features:</b>
+        <ul>
+            <li>Suppresses TOML parse-error inspections that originate from <code>${VAR}</code> placeholders</li>
+            <li>Zero configuration required — install and it just works</li>
+            <li>No impact on legitimate TOML syntax errors</li>
+        </ul>
     ]]></description>
 
     <depends>com.intellij.modules.platform</depends>
-
-    <resource-bundle>messages.MyBundle</resource-bundle>
+    <depends>org.toml.lang</depends>
 
     <extensions defaultExtensionNs="com.intellij">
-        <toolWindow factoryClass="org.jetbrains.plugins.template.toolWindow.MyToolWindowFactory" id="MyToolWindow"/>
-        <postStartupActivity implementation="org.jetbrains.plugins.template.startup.MyProjectActivity" />
+        <!-- Suppresses PsiErrorElement parse errors such as
+             "<literal>, '[' or '{' expected, got '$'"
+             that the TOML parser emits for ${ENV_VAR} interpolation syntax.
+             HighlightErrorFilter is the public API that DefaultHighlightVisitor
+             calls for every PsiErrorElement before producing a red squiggle. -->
+        <highlightErrorFilter implementation="io.toml.EnvVarHighlightFilter"/>
+
+        <!-- Suppresses inspection-based warnings (semantic checks) for the same
+             env-var expressions, as a complementary layer. -->
+        <lang.inspectionSuppressor
+                language="TOML"
+                implementationClass="io.toml.EnvVarInspectionSuppressor"/>
     </extensions>
 </idea-plugin>
