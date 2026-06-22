@@ -2,23 +2,33 @@
 <idea-plugin>
     <id>io.toml.env-var-suppressor</id>
     <name>TOML EnvVar</name>
-    <version>1.0.0</version>
+    <vendor mail="sevriukovmk@gmail.com">IrwinJuice</vendor>
+    <version>1.0.1</version>
     <description><![CDATA[
-        <p><b>TOML Environment Variable Inspection Suppressor</b> is a lightweight utility designed for
-        developers using extended TOML configurations that support environment variable interpolation
-        (such as the <code>https://docs.rs/env_toml/latest/env_toml/</code> crate or similar tooling).</p>
+       <strong>TOML Environment Variable Inspection Suppressor</strong> is a lightweight utility designed for
+developers using extended TOML configurations that support environment variable interpolation
+(such as the <a href="https://crates.io/crates/env_toml">env_toml</a> crate or similar tooling).
 
-        <p>By default, the standard JetBrains TOML plugin flags environment variable placeholder
-        syntax—like <code>${MY_VAR}</code>—as a syntax error because it falls outside the TOML
-        specification. This plugin automatically suppresses those specific false-positive inspection
-        warnings so you can work with env-var-interpolated TOML files without noisy red squiggles.</p>
+<pre>
+db_url = ${DB_URL} # Required: Fails if not set
+db_port = ${DB_PORT:8080} # Optional: Defaults to 8080
+default_port = ${MISSING_PORT:8080}  # Optional: Defaults to 8080
+empty_default = ${ENV_VALUE:} # Optional: Defaults to `None` for optional fields, or an empty string for other types
+list = [ ${VAL1}, ${VAL2:c}, ${VAL3:d} ]
+</pre>
 
-        <b>Features:</b>
-        <ul>
-            <li>Suppresses TOML parse-error inspections that originate from <code>${VAR}</code> placeholders</li>
-            <li>Zero configuration required — install and it just works</li>
-            <li>No impact on legitimate TOML syntax errors</li>
-        </ul>
+By default, the standard JetBrains TOML plugin flags environment variable placeholder
+syntax like <code>${MY_VAR}</code> as a syntax error because it falls outside the TOML
+specification. This plugin automatically suppresses those specific false-positive inspection
+warnings so you can work with env-var-interpolated TOML files without noisy red squiggles.
+
+<h3>Features:</h3>
+
+<ul>
+  <li>Suppresses TOML parse-error inspections that originate from <code>${VAR}</code> placeholders</li>
+  <li>Zero configuration required — install and it just works</li>
+  <li>No impact on legitimate TOML syntax errors</li>
+</ul>
     ]]></description>
 
     <depends>com.intellij.modules.platform</depends>

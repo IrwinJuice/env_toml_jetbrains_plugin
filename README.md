@@ -1,6 +1,5 @@
-# %NAME%
+# TOML Environment Variable Inspection Suppressor
 
-![Build](https://github.com/%REPOSITORY%/workflows/Build/badge.svg)
 [![Version](https://img.shields.io/jetbrains/plugin/v/MARKETPLACE_ID.svg)](https://plugins.jetbrains.com/plugin/MARKETPLACE_ID)
 [![Downloads](https://img.shields.io/jetbrains/plugin/d/MARKETPLACE_ID.svg)](https://plugins.jetbrains.com/plugin/MARKETPLACE_ID)
 
@@ -31,7 +30,7 @@ warnings so you can work with env-var-interpolated TOML files without noisy red 
 
 - Using the IDE built-in plugin system:
 
-  <kbd>Settings/Preferences</kbd> > <kbd>Plugins</kbd> > <kbd>Marketplace</kbd> > <kbd>Search for "%NAME%"</kbd> >
+  <kbd>Settings/Preferences</kbd> > <kbd>Plugins</kbd> > <kbd>Marketplace</kbd> > <kbd>Search for "TOML EnvVar"</kbd> >
   <kbd>Install</kbd>
 
 - Using JetBrains Marketplace:
@@ -45,7 +44,7 @@ warnings so you can work with env-var-interpolated TOML files without noisy red 
 
 - Manually:
 
-  Download the [latest release](https://github.com/%REPOSITORY%/releases/latest) and install it manually using
+  Download the [latest release](https://github.com/IrwinJuice/env_toml_jetbrains_plugin/releases/latest) and install it manually using
   <kbd>Settings/Preferences</kbd> > <kbd>Plugins</kbd> > <kbd>⚙️</kbd> > <kbd>Install plugin from disk...</kbd>
 
 
