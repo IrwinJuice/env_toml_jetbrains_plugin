@@ -1,7 +1,7 @@
 # TOML Environment Variable Inspection Suppressor
 
-[![Version](https://img.shields.io/jetbrains/plugin/v/MARKETPLACE_ID.svg)](https://plugins.jetbrains.com/plugin/MARKETPLACE_ID)
-[![Downloads](https://img.shields.io/jetbrains/plugin/d/MARKETPLACE_ID.svg)](https://plugins.jetbrains.com/plugin/MARKETPLACE_ID)
+[![Version](https://img.shields.io/jetbrains/plugin/v/32414-toml-envvar.svg)](https://plugins.jetbrains.com/plugin/32414-toml-envvar)
+[![Downloads](https://img.shields.io/jetbrains/plugin/d/32414-toml-envvar.svg)](https://plugins.jetbrains.com/plugin/32414-toml-envvar)
 
 __TOML Environment Variable Inspection Suppressor__ is a lightweight utility designed for
 developers using extended TOML configurations that support environment variable interpolation
@@ -35,10 +35,10 @@ warnings so you can work with env-var-interpolated TOML files without noisy red 
 
 - Using JetBrains Marketplace:
 
-  Go to [JetBrains Marketplace](https://plugins.jetbrains.com/plugin/MARKETPLACE_ID) and install it by clicking
+  Go to [JetBrains Marketplace]( https://plugins.jetbrains.com/plugin/32414-toml-envvar) and install it by clicking
   the <kbd>Install to ...</kbd> button in case your IDE is running.
 
-  You can also download the [latest release](https://plugins.jetbrains.com/plugin/MARKETPLACE_ID/versions) from
+  You can also download the [latest release]( https://plugins.jetbrains.com/plugin/32414-toml-envvar/versions) from
   JetBrains Marketplace and install it manually using
   <kbd>Settings/Preferences</kbd> > <kbd>Plugins</kbd> > <kbd>⚙️</kbd> > <kbd>Install plugin from disk...</kbd>
 
